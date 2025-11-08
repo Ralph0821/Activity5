@@ -1,0 +1,122 @@
+
+    <mvc:View 
+    xmlns:mvc="sap.ui.core.mvc" 
+    xmlns="sap.m" 
+    xmlns:form="sap.ui.layout.form"
+    xmlns:core="sap.ui.core"
+    core:require= "{formatter: 'sapips/training/jsonbinding/model/formatter'} "
+    controllerName="sapips.training.jsonbinding.controller.JSONBinding">
+
+    <Page id="page" title="{i18n>title}">
+        <Panel id="_IDGenPanel" width="auto" class="sapUiResponsiveMargin" headerText="Data Binding Basics">
+            <content>
+                <form:SimpleForm editable="true" layout="ResponsiveGridLayout" id="form0">
+                    <form:content>
+                        <Label text="EID" id="label0"/>
+                        <Input width="100%" id="input1" enabled="true" value="{myModel>/Eid}"/>
+                        <Label text="Enabled" id="label1"/>
+                        <CheckBox id="_IDGenCheckBox" selected="{myModel>/Enabled}" />
+                    </form:content>
+                </form:SimpleForm>
+            </content>
+        </Panel>
+
+        <Panel id="_IDGenPanel2" width="auto" class="sapUiResponsiveMargin" headerText="Address Details">
+            <content>
+                <form:SimpleForm editable="true" layout="ResponsiveGridLayout" id="form1">
+                    <form:content>
+                        <Label text="Address" id="label3"/>
+                        <Text
+                            id="_IDGenText"
+                            class="sapUiSmallMarginBottom"
+                            text="{= ${myModel>/Address/Street} + ' ' + ${myModel>/Address/Zip} + ' '
+                             + ${myModel>/Address/City} + ' ' + ${myModel>/Address/Country} }" />
+                        
+                        <Link id="_IDGenLink"
+                              text="Send Email"
+                              press=".onSendEmail"
+                              href="javascript:void(0);" />                                                       
+                            
+                        <Label text="Sales Amount" id="label4" class="sapUiSmallMarginBottom"/>
+                        <Input id="_IDGenInput" description="{myModel>/CurrencyCode}" enabled="true"
+                            value="{
+                                parts: [
+                                    { path: 'myModel>/SalesAmount' },
+                                    { path: 'myModel>/CurrencyCode' }
+                                ],
+                                type: 'sap.ui.model.type.Currency',
+                                formatOptions: {
+                                    showMeasure: false
+                                }
+                            }" />                        
+                    </form:content>
+                </form:SimpleForm>
+            </content>
+        </Panel>
+
+        <Panel id="_IDGenPanel3" width="auto" class="sapUiResponsiveMargin" headerText="Aggregation Binding">
+            <List id="_IDGenList"
+                items="{ProductModel>/Products}"
+                headerText="Products">
+                <ObjectListItem id="_IDGenObjectListItem"
+                    title="{ProductModel>ProductName}"
+                    type="Active"
+                    press="onListItemPress"
+                    number="{
+                        parts:[{path:'ProductModel>UnitPrice'},{path:'myModel>/CurrencyCode'}],
+                        type: 'sap.ui.model.type.Currency',
+                        formatOptions: {showMeasure: false}
+                    }"
+                    numberUnit="{myModel>/CurrencyCode}">
+                    <ObjectAttribute id="_IDGenObjectAttribute" text="Stock on Hand {ProductModel>QuantityPerUnit}" />
+                    <ObjectAttribute  id="_IDGenObjectAttribute2"
+                        text="{
+                            parts:[
+                                {path:'ProductModel>UnitPrice'},
+                                {path:'ProductModel>UnitInStock'},
+                                {path:'myModel>/CurrencyCode'}
+                            ],
+                            formatter: 'formatter.formatStockValue'
+                        }" />                            
+                </ObjectListItem>
+            </List>            
+        </Panel>        
+
+        <!-- Updated Product Details panel -->
+        <Panel id="_IDGenPanel4" width="auto" class="sapUiResponsiveMargin" headerText="Product Details">
+            <content>
+                <form:SimpleForm editable="true" layout="ResponsiveGridLayout" id="form02">
+                    <form:content>
+                        <Label text="Product ID" id="label01"/>
+                        <Input width="100%" id="ProductID" type="Text" value="{ProductModel>ProductID}" />
+                        
+                        <Label text="Product Name" id="label11"/>
+                        <Input width="100%" id="ProductName" type="Text" value="{ProductModel>ProductName}" />
+
+                        <Label text="Supplier ID" id="label16"/>
+                        <Input width="100%" id="SupplierID" type="Text" value="{ProductModel>SupplierID}" />
+
+                        <Label text="Category ID" id="label17"/>
+                        <Input width="100%" id="CategoryID" type="Text" value="{ProductModel>CategoryID}" />
+
+                        <Label text="Quantity per Unit" id="label12" />
+                        <Input width="100%" id="QuantityPerUnit" type="Text" value="{ProductModel>QuantityPerUnit}" /> 
+
+                        <Label text="Unit Price" id="label13"/>
+                        <Input width="100%" id="UnitPrice" type="Number" value="{ProductModel>UnitPrice}" />     
+
+                        <Label text="Units In Stock" id="label14"/>
+                        <Input width="100%" id="UnitsInStock" type="Text" value="{ProductModel>UnitsInStock}" />    
+
+                        <Label text="Units On Order" id="label18"/>
+                        <Input width="100%" id="UnitsOnOrder" type="Text" value="{ProductModel>UnitsOnOrder}" />      
+
+                        <Label text="Discontinued" id="label15"/>
+                        <Input width="100%" id="Discontinued" type="Text" value="{ProductModel>Discontinued}" />                                                                                            
+                    </form:content>
+                </form:SimpleForm>
+            </content>            
+        </Panel>        
+        
+    </Page>
+</mvc:View>
